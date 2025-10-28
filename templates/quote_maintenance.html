@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Maintenance Details | Quotation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="vertical-progress">
+            <div class="step-indicator step-complete" data-label="Service">1</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Info">2</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-active" data-label="Details">3</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Photos">4</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Summary">5</div>
+        </div>
+    </div>
+    <div class="mt-4"></div>
+    
+    <h2 class="fw-bold text-center mb-4">Request a Service Quote</h2>
+
+    <div class="card shadow p-4">
+        <div class="mb-4 text-center">
+            <h3 class="fw-bold mb-3">Maintenance Service Details</h3>
+            <p class="text-muted">
+                <span class="d-inline-flex align-items-center">
+                    <i class="fas fa-tools text-warning me-2"></i> Maintenance Services
+                </span>
+            </p>
+        </div>
+        
+        <form action="/quote/photos/maintenance" method="post" id="maintenance-form" class="space-y-6">
+            <!-- Hidden fields for client data -->
+            <input type="hidden" name="name" value="{{ client_data.name }}">
+            <input type="hidden" name="email" value="{{ client_data.email }}">
+            <input type="hidden" name="phone" value="{{ client_data.phone }}">
+            <input type="hidden" name="address" value="{{ client_data.address }}">
+            <input type="hidden" name="zone" value="{{ client_data.zone }}">
+            <input type="hidden" name="preferred_date" value="{{ client_data.preferred_date }}">
+            <input type="hidden" name="preferred_time" value="{{ client_data.preferred_time }}">
+            <input type="hidden" name="access_method" value="{{ client_data.access_method }}">
+            <input type="hidden" name="pets" value="{{ client_data.pets }}">
+            <input type="hidden" name="special_notes" value="{{ client_data.special_notes }}">
+            
+            <!-- Maintenance Category Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Service Category *</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="category" value="Handyman" class="form-check-input" required id="cat-handyman">
+                            <label class="form-check-label" for="cat-handyman">Handyman</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="category" value="Plumbing" class="form-check-input" id="cat-plumbing">
+                            <label class="form-check-label" for="cat-plumbing">Plumbing</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="category" value="Electrical" class="form-check-input" id="cat-electrical">
+                            <label class="form-check-label" for="cat-electrical">Electrical</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="category" value="HVAC" class="form-check-input" id="cat-hvac">
+                            <label class="form-check-label" for="cat-hvac">HVAC</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="category" value="Painting" class="form-check-input" id="cat-painting">
+                            <label class="form-check-label" for="cat-painting">Painting</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="category" value="Regrouting" class="form-check-input" id="cat-regrouting">
+                            <label class="form-check-label" for="cat-regrouting">Regrouting</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Description Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Job Description *</h4>
+                <div class="row">
+                    <div class="col-12">
+                        <label for="description" class="form-label">Describe the work needed in detail</label>
+                        <textarea id="description" name="description" rows="4" required
+                            class="form-control" 
+                            placeholder="Please provide specific details about what needs to be done, including dimensions, quantities, and any specific requirements."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Urgency Level Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Urgency Level *</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="urgency" value="Routine" class="form-check-input" required id="urgency-routine">
+                            <label class="form-check-label" for="urgency-routine">
+                                <span class="d-block fw-bold mb-1">Routine</span>
+                                <small class="text-muted d-block">Standard scheduling (3-7 days)</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="urgency" value="Urgent" class="form-check-input" id="urgency-urgent">
+                            <label class="form-check-label" for="urgency-urgent">
+                                <span class="d-block fw-bold mb-1">Urgent</span>
+                                <small class="text-muted d-block">Priority scheduling (24-48 hours)</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="urgency" value="Emergency" class="form-check-input" id="urgency-emergency">
+                            <label class="form-check-label" for="urgency-emergency">
+                                <span class="d-block fw-bold mb-1">Emergency</span>
+                                <small class="text-muted d-block">Immediate attention (Same day)</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Details Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Additional Details</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="checkbox" name="materials_provided" class="form-check-input" id="materials-provided">
+                            <label class="form-check-label" for="materials-provided">
+                                <span class="d-block fw-bold mb-1">Materials Provided</span>
+                                <small class="text-muted d-block">I will provide the needed supplies and materials</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="checkbox" name="ladder_required" class="form-check-input" id="ladder-required">
+                            <label class="form-check-label" for="ladder-required">
+                                <span class="d-block fw-bold mb-1">Height Work Required</span>
+                                <small class="text-muted d-block">Work at heights over 6 feet needed</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Reminder Section -->
+            <div class="alert alert-info d-flex align-items-center mb-4">
+                <i class="fas fa-info-circle fs-4 me-3"></i>
+                <div>
+                    <h5 class="fw-bold mb-1">Photo Required</h5>
+                    <p class="mb-0 small">
+                        In the next step, you'll be asked to upload photos of the area requiring maintenance. 
+                        Clear photos help our technicians prepare properly for the job.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/quote/core" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Continue<i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('maintenance-form');
+        
+        // Form validation
+        form.addEventListener('submit', function(event) {
+            const category = document.querySelector('input[name="category"]:checked')?.value;
+            const description = document.getElementById('description').value.trim();
+            const urgency = document.querySelector('input[name="urgency"]:checked')?.value;
+            
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (!category) {
+                errorMessage = 'Please select a service category';
+                isValid = false;
+            } else if (!description) {
+                errorMessage = 'Please provide a description of the work needed';
+                isValid = false;
+            } else if (!urgency) {
+                errorMessage = 'Please select an urgency level';
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                event.preventDefault();
+                alert(errorMessage);
+            }
+        });
+    });
+</script>
+{% endblock %}

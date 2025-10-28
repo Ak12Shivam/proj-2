@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+
+{% block title %}Quote Summary | Quotation{% endblock %}
+
+{% block head %}
+<style>
+    .photo-thumbnail {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+    }
+    .summary-section {
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .summary-label {
+        color: #718096;
+        font-size: 0.875rem;
+    }
+    .summary-value {
+        font-weight: 500;
+    }
+    .summary-section-title {
+        font-size: 1.125rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto summary-container content-container">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="vertical-progress">
+            <div class="step-indicator step-complete" data-label="Service">1</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Info">2</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Details">3</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Photos">4</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-active" data-label="Summary">5</div>
+        </div>
+    </div>
+    
+    <div class="page-header p-6 rounded-lg mb-6">
+        <h2 class="text-2xl font-bold text-center">Request a Service Quote</h2>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="mb-6 text-center">
+            <h3 class="text-xl font-semibold mb-2">Quote Summary</h3>
+            <p class="text-gray-600">
+                {% if division == 'cleaning' %}
+                <span class="inline-flex items-center">
+                    <i class="fas fa-broom text-blue-600 mr-2"></i> Cleaning Services
+                </span>
+                {% elif division == 'maintenance' %}
+                <span class="inline-flex items-center">
+                    <i class="fas fa-tools text-yellow-600 mr-2"></i> Maintenance Services
+                </span>
+                {% elif division == 'waste' %}
+                <span class="inline-flex items-center">
+                    <i class="fas fa-trash-alt text-green-600 mr-2"></i> Waste Management
+                </span>
+                {% endif %}
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Left Column -->
+            <div>
+                <!-- Client Information Section -->
+                <div class="summary-section">
+                    <h4 class="summary-section-title">Client Information</h4>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <div class="summary-label">Name:</div>
+                            <div class="summary-value">{{ client_data.name }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Email:</div>
+                            <div class="summary-value">{{ client_data.email }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Phone:</div>
+                            <div class="summary-value">{{ client_data.phone }}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Location Section -->
+                <div class="summary-section">
+                    <h4 class="summary-section-title">Service Location</h4>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <div class="summary-label">Address:</div>
+                            <div class="summary-value">{{ client_data.address }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Zone/Area:</div>
+                            <div class="summary-value">{{ client_data.zone }}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Details Section -->
+                <div class="summary-section">
+                    <h4 class="summary-section-title">Appointment Details</h4>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <div class="summary-label">Preferred Date:</div>
+                            <div class="summary-value">{{ client_data.preferred_date }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Preferred Time:</div>
+                            <div class="summary-value">{{ client_data.preferred_time }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Access Method:</div>
+                            <div class="summary-value">{{ client_data.access_method }}</div>
+                        </div>
+                        {% if client_data.pets %}
+                        <div>
+                            <div class="summary-label">Pets:</div>
+                            <div class="summary-value">{{ client_data.pets }}</div>
+                        </div>
+                        {% endif %}
+                        {% if client_data.special_notes %}
+                        <div>
+                            <div class="summary-label">Special Notes:</div>
+                            <div class="summary-value">{{ client_data.special_notes }}</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div>
+                <!-- Service Specific Details -->
+                <div class="summary-section">
+                    <h4 class="summary-section-title">Service Details</h4>
+                    
+                    {% if division == 'cleaning' %}
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <div class="summary-label">Cleaning Type:</div>
+                            <div class="summary-value">{{ branch_data.cleaning_type }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Condition Level:</div>
+                            <div class="summary-value">{{ branch_data.condition_level }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Bedrooms:</div>
+                            <div class="summary-value">{{ branch_data.bedrooms }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Bathrooms:</div>
+                            <div class="summary-value">{{ branch_data.bathrooms }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Approx. Size:</div>
+                            <div class="summary-value">{{ branch_data.square_feet }} sq ft</div>
+                        </div>
+                        {% if branch_data.parking_type %}
+                        <div>
+                            <div class="summary-label">Parking Type:</div>
+                            <div class="summary-value">{{ branch_data.parking_type }}</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h5 class="font-medium mb-2">Add-on Services:</h5>
+                    {%- set has_addons = branch_data.inside_fridge or branch_data.inside_oven or branch_data.interior_windows %}
+                    {%- if has_addons %}
+                    <ul class="list-disc list-inside ml-2 mb-3">
+                    {%- if branch_data.inside_fridge %}
+                    <li>Inside Refrigerator Cleaning</li>
+                    {%- endif %}
+                    {%- if branch_data.inside_oven %}
+                    <li>Inside Oven Cleaning</li>
+                    {%- endif %}
+                    {%- if branch_data.interior_windows %}
+                    <li>Interior Windows</li>
+                    {%- endif %}
+                    </ul>
+                    {%- else %}
+                    <p class="text-gray-500 ml-2 mb-3">No add-ons selected</p>
+                    {%- endif %}
+                    
+                    {% elif division == 'maintenance' %}
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <div class="summary-label">Category:</div>
+                            <div class="summary-value">{{ branch_data.category }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Urgency Level:</div>
+                            <div class="summary-value">{{ branch_data.urgency }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="summary-label">Job Description:</div>
+                        <div class="summary-value">{{ branch_data.description }}</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <div class="summary-label">Materials Provided:</div>
+                            <div class="summary-value">{{ 'Yes' if branch_data.materials_provided else 'No' }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Ladder Required:</div>
+                            <div class="summary-value">{{ 'Yes' if branch_data.ladder_required else 'No' }}</div>
+                        </div>
+                    </div>
+                    
+                    {% elif division == 'waste' %}
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <div class="summary-label">Waste Type:</div>
+                            <div class="summary-value">{{ branch_data.waste_type }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Volume:</div>
+                            <div class="summary-value">{{ branch_data.volume }}</div>
+                        </div>
+                        <div>
+                            <div class="summary-label">Access Method:</div>
+                            <div class="summary-value">{{ branch_data.access_method }}</div>
+                        </div>
+                    </div>
+                    
+                    {% if branch_data.hoa_restrictions %}
+                    <div>
+                        <div class="summary-label">HOA Restrictions:</div>
+                        <div class="summary-value">{{ branch_data.hoa_restrictions }}</div>
+                    </div>
+                    {% endif %}
+                    
+                    {% endif %}
+                </div>
+                
+                <!-- Photos Section -->
+                <div class="summary-section">
+                    <h4 class="summary-section-title">Uploaded Photos</h4>
+                    {% if photos %}
+                    <div class="grid grid-cols-3 gap-3">
+                        {% for photo in photos %}
+                        <div>
+                            <img src="{{ photo }}" alt="Uploaded Photo {{ loop.index }}" class="photo-thumbnail rounded shadow">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-gray-500">No photos uploaded</p>
+                    {% endif %}
+                </div>
+                
+
+            </div>
+        </div>
+        
+        <!-- Terms and Conditions -->
+        <div class="mt-8 p-5 bg-gray-50 rounded-lg border">
+            <h4 class="font-medium mb-3">Terms and Conditions</h4>
+            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                <li>Quote is valid for <strong>48 hours</strong> from submission</li>
+                <li>A <strong>10% cancellation fee</strong> applies for cancellations within 24 hours of scheduled service</li>
+                <li>Final price may vary based on actual conditions found on-site</li>
+                <li>Additional services requested during the appointment will incur extra charges</li>
+                <li>Payment is due upon completion of service unless otherwise arranged</li>
+            </ul>
+            
+            <div class="mt-4">
+                <label class="flex items-center">
+                    <input type="checkbox" id="terms-checkbox" class="h-5 w-5 rounded text-primary-600">
+                    <span class="ml-3 text-gray-700">I agree to the terms and conditions</span>
+                </label>
+            </div>
+        </div>
+        
+        <form action="/quote/submit" method="post" id="summary-form">
+            <!-- Hidden fields for all data -->
+            <input type="hidden" name="division" value="{{ division }}">
+            <input type="hidden" name="name" value="{{ client_data.name }}">
+            <input type="hidden" name="email" value="{{ client_data.email }}">
+            <input type="hidden" name="phone" value="{{ client_data.phone }}">
+            <input type="hidden" name="address" value="{{ client_data.address }}">
+            <input type="hidden" name="zone" value="{{ client_data.zone }}">
+            <input type="hidden" name="preferred_date" value="{{ client_data.preferred_date }}">
+            <input type="hidden" name="preferred_time" value="{{ client_data.preferred_time }}">
+            <input type="hidden" name="access_method" value="{{ client_data.access_method }}">
+            <input type="hidden" name="pets" value="{{ client_data.pets }}">
+            <input type="hidden" name="special_notes" value="{{ client_data.special_notes }}">
+            <input type="hidden" name="branch_data" value='{{ branch_data|tojson }}'>
+            <input type="hidden" name="photos" value='{{ photos|tojson }}'>
+            
+            <div class="mt-8 flex justify-between">
+                <a href="/quote/photos/{{ division }}" class="btn-secondary">Back</a>
+                <button type="submit" id="submit-btn" class="btn-success" disabled>Submit Quote Request</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const termsCheckbox = document.getElementById('terms-checkbox');
+        const submitBtn = document.getElementById('submit-btn');
+        const summaryForm = document.getElementById('summary-form');
+        
+        // Enable/disable submit button based on terms checkbox
+        termsCheckbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+        });
+        
+        // Form submission
+        summaryForm.addEventListener('submit', function(event) {
+            if (!termsCheckbox.checked) {
+                event.preventDefault();
+                alert('Please agree to the terms and conditions to continue.');
+            }
+        });
+    });
+</script>
+{% endblock %}

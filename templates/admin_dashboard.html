@@ -1,0 +1,509 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Admin Dashboard | WC Cleaners{% endblock %}
+
+{% block head %}
+<style>
+    .dashboard-card {
+        transition: all 0.3s ease;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        border-radius: 9999px;
+    }
+    .status-pending {
+        background-color: #fff7e6;
+        color: #d97706;
+    }
+    .status-confirmed {
+        background-color: #ecfdf5;
+        color: #059669;
+    }
+    .status-cancelled {
+        background-color: #fef2f2;
+        color: #ef4444;
+    }
+    .status-completed {
+        background-color: #eff6ff;
+        color: #3b82f6;
+    }
+    .tab-active {
+        border-bottom-width: 2px;
+        border-color: rgb(90, 110, 245);
+        color: rgb(90, 110, 245);
+        font-weight: 500;
+    }
+    .data-table th {
+        padding: 0.75rem 1.5rem;
+        text-align: left;
+        font-weight: 500;
+        color: #374151;
+        background-color: #f9fafb;
+    }
+    .data-table td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    .data-table tr:hover {
+        background-color: #f9fafb;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pb-4">
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="admin-container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="mb-4 mb-md-0">
+                <h1 class="fs-3 fw-bold text-dark">Admin Dashboard</h1>
+                <p class="small text-muted">Manage quotation requests and client data</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Stats -->
+    <div class="admin-container mb-4">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Total Quotations</p>
+                            <h3 class="fs-3 fw-bold">{{ stats.total_quotations }}</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-file-invoice-dollar text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-muted small">
+                            <i class="fas fa-users me-1"></i> From {{ stats.total_clients }} clients
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Pending Quotes</p>
+                            <h3 class="fs-3 fw-bold">{{ stats.pending_quotes }}</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-clock text-warning"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-muted small">
+                            <i class="fas fa-chart-line me-1"></i> Need attention
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">This Week</p>
+                            <h3 class="fs-3 fw-bold">{{ stats.this_week }}</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-calendar-check text-success"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-muted small">
+                            <i class="fas fa-arrow-{% if stats.week_change >= 0 %}up{% else %}down{% endif %} me-1"></i> 
+                            {% if stats.week_change >= 0 %}+{% endif %}{{ stats.week_change }}% from last week
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Average Price</p>
+                            <h3 class="fs-3 fw-bold">${{ stats.avg_price }}</h3>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-dollar-sign text-info"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-muted small">
+                            <i class="fas fa-calculator me-1"></i> Based on all quotes
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Panel -->
+    <div class="admin-container mb-4">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <a href="{{ url_for('admin_testimonials') }}" class="dashboard-card d-flex align-items-center text-decoration-none text-dark">
+                    <div class="p-3 rounded bg-primary bg-opacity-10 me-3">
+                        <i class="fas fa-star text-primary"></i>
+                    </div>
+                    <div>
+                        <h3 class="fs-5 fw-medium">Testimonials</h3>
+                        <p class="small text-muted mb-0">Manage customer reviews</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <a href="#" class="dashboard-card d-flex align-items-center text-decoration-none text-dark">
+                    <div class="p-3 rounded bg-info bg-opacity-10 me-3">
+                        <i class="fas fa-calendar-alt text-info"></i>
+                    </div>
+                    <div>
+                        <h3 class="fs-5 fw-medium">Schedule</h3>
+                        <p class="small text-muted mb-0">View appointments</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <a href="#" class="dashboard-card d-flex align-items-center text-decoration-none text-dark">
+                    <div class="p-3 rounded bg-success bg-opacity-10 me-3">
+                        <i class="fas fa-chart-line text-success"></i>
+                    </div>
+                    <div>
+                        <h3 class="fs-5 fw-medium">Reports</h3>
+                        <p class="small text-muted mb-0">View sales data</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <a href="#" class="dashboard-card d-flex align-items-center text-decoration-none text-dark">
+                    <div class="p-3 rounded bg-danger bg-opacity-10 me-3">
+                        <i class="fas fa-cog text-danger"></i>
+                    </div>
+                    <div>
+                        <h3 class="fs-5 fw-medium">Settings</h3>
+                        <p class="small text-muted mb-0">Configure app</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tabs Navigation -->
+    <div class="container mx-auto px-4">
+        <div class="flex border-b border-gray-200 mb-6">
+            <button class="tab-button px-4 py-2 {{ active_tab == 'quotations' and 'tab-active' }}" data-tab="quotations">
+                <i class="fas fa-file-invoice mr-2"></i> Quotations
+            </button>
+            <button class="tab-button px-4 py-2 {{ active_tab == 'clients' and 'tab-active' }}" data-tab="clients">
+                <i class="fas fa-users mr-2"></i> Clients
+            </button>
+        </div>
+        
+        <!-- Filters and Search -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <label for="status-filter" class="text-sm text-gray-600">Filter status:</label>
+                <select id="status-filter" aria-label="Filter by status" class="text-sm border border-gray-300 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Cancelled">Cancelled</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <label for="division-filter" class="text-sm text-gray-600 ml-2">Filter division:</label>
+                <select id="division-filter" aria-label="Filter by division" class="text-sm border border-gray-300 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                    <option value="all">All Divisions</option>
+                    <option value="cleaning">Cleaning</option>
+                    <option value="maintenance">Maintenance</option>
+                    <option value="waste">Waste Management</option>
+                </select>
+            </div>
+            
+            <div class="relative">
+                <input type="text" id="search-input" placeholder="Search..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-search text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Tables -->
+        <div id="quotations-tab" class="tab-content bg-white rounded-xl shadow-sm overflow-hidden {{ 'hidden' if active_tab != 'quotations' else '' }}">
+            {% if quotations %}
+            <div class="overflow-x-auto">
+                <table class="w-full data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for quote in quotations %}
+                        <tr>
+                            <td>#{{ quote.id }}</td>
+                            <td>
+                                <div>{{ quote.name }}</div>
+                                <div class="text-xs text-gray-500">{{ quote.email }}</div>
+                            </td>
+                            <td>
+                                {% if quote.division == 'cleaning' %}
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500 mr-2"></span>
+                                    <span>Cleaning</span>
+                                </div>
+                                {% elif quote.division == 'maintenance' %}
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span>
+                                    <span>Maintenance</span>
+                                </div>
+                                {% elif quote.division == 'waste' %}
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span>
+                                    <span>Waste</span>
+                                </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div>{{ quote.preferred_date }}</div>
+                                <div class="text-xs text-gray-500">{{ quote.preferred_time }}</div>
+                            </td>
+                            <td>${{ quote.estimated_price }}</td>
+                            <td>
+                                <span class="status-badge status-{{ quote.status|lower }}">{{ quote.status }}</span>
+                            </td>
+                            <td>
+                                <div class="flex space-x-2">
+                                    <a href="/admin/quotation/{{ quote.id }}" class="text-blue-600 hover:text-blue-800" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/admin/quotation/{{ quote.id }}/edit" class="text-green-600 hover:text-green-800" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="delete-quote text-red-600 hover:text-red-800" data-id="{{ quote.id }}" title="Delete">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-8 text-center">
+                <div class="text-4xl text-gray-300 mb-4">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900">No quotations found</h3>
+                <p class="mt-2 text-gray-500">There are no quotation requests in the system yet.</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div id="clients-tab" class="tab-content bg-white rounded-xl shadow-sm overflow-hidden {{ 'hidden' if active_tab != 'clients' else '' }}">
+            {% if clients %}
+            <div class="overflow-x-auto">
+                <table class="w-full data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Contact Info</th>
+                            <th>Address</th>
+                            <th>Quotes</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for client in clients %}
+                        <tr>
+                            <td>#{{ client.id }}</td>
+                            <td>{{ client.name }}</td>
+                            <td>
+                                <div>{{ client.email }}</div>
+                                <div class="text-xs text-gray-500">{{ client.phone }}</div>
+                            </td>
+                            <td>
+                                <div>{{ client.address }}</div>
+                                <div class="text-xs text-gray-500">{{ client.zone }}</div>
+                            </td>
+                            <td>{{ client.quotes_count }}</td>
+                            <td>{{ client.created_at }}</td>
+                            <td>
+                                <div class="flex space-x-2">
+                                    <a href="/admin/client/{{ client.id }}" class="text-blue-600 hover:text-blue-800" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/admin/client/{{ client.id }}/edit" class="text-green-600 hover:text-green-800" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="delete-client text-red-600 hover:text-red-800" data-id="{{ client.id }}" title="Delete">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-8 text-center">
+                <div class="text-4xl text-gray-300 mb-4">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900">No clients found</h3>
+                <p class="mt-2 text-gray-500">There are no clients in the system yet.</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <div class="mt-6 flex justify-center">
+            <nav class="flex items-center">
+                <a href="{{ url_for('admin_dashboard', page=current_page-1, tab=active_tab, status=status_filter, division=division_filter, search=search_query) if current_page > 1 else '#' }}"
+                   class="px-3 py-1 rounded-md {{ 'text-gray-400 cursor-not-allowed' if current_page <= 1 else 'text-primary-600 hover:bg-primary-50' }}"
+                   title="Previous page"
+                   aria-label="Go to previous page">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+                
+                {% for page_num in range(1, total_pages + 1) %}
+                    {% if page_num == current_page %}
+                    <a href="{{ url_for('admin_dashboard', page=page_num, tab=active_tab, status=status_filter, division=division_filter, search=search_query) }}" 
+                       class="px-3 py-1 mx-1 rounded-md bg-primary-600 text-white">
+                        {{ page_num }}
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('admin_dashboard', page=page_num, tab=active_tab, status=status_filter, division=division_filter, search=search_query) }}" 
+                       class="px-3 py-1 mx-1 rounded-md hover:bg-primary-50 text-gray-600">
+                        {{ page_num }}
+                    </a>
+                    {% endif %}
+                {% endfor %}
+                
+                <a href="{{ url_for('admin_dashboard', page=current_page+1, tab=active_tab, status=status_filter, division=division_filter, search=search_query) if current_page < total_pages else '#' }}"
+                   class="px-3 py-1 rounded-md {{ 'text-gray-400 cursor-not-allowed' if current_page >= total_pages else 'text-primary-600 hover:bg-primary-50' }}"
+                   title="Next page"
+                   aria-label="Go to next page">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </nav>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tab switching
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Update active tab button
+                tabButtons.forEach(btn => btn.classList.remove('tab-active'));
+                button.classList.add('tab-active');
+                
+                // Show selected tab content
+                tabContents.forEach(content => {
+                    if (content.id === tabId + '-tab') {
+                        content.classList.remove('hidden');
+                    } else {
+                        content.classList.add('hidden');
+                    }
+                });
+                
+                // Update URL without reloading page
+                history.pushState({}, '', `/admin?tab=${tabId}`);
+            });
+        });
+        
+        // Status filter
+        const statusFilter = document.getElementById('status-filter');
+        statusFilter.addEventListener('change', filterQuotes);
+        
+        // Division filter
+        const divisionFilter = document.getElementById('division-filter');
+        divisionFilter.addEventListener('change', filterQuotes);
+        
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(filterQuotes, 300);
+        });
+        
+        function filterQuotes() {
+            const status = statusFilter.value;
+            const division = divisionFilter.value;
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            // Construct query string
+            const queryParams = new URLSearchParams();
+            if (status !== 'all') queryParams.append('status', status);
+            if (division !== 'all') queryParams.append('division', division);
+            if (searchTerm) queryParams.append('search', searchTerm);
+            
+            // Get current tab
+            const activeTab = document.querySelector('.tab-button.tab-active').getAttribute('data-tab');
+            queryParams.append('tab', activeTab);
+            
+            // Redirect with filters
+            window.location.href = `/admin?${queryParams.toString()}`;
+        }
+        
+        // Delete confirmation
+        const deleteQuoteButtons = document.querySelectorAll('.delete-quote');
+        deleteQuoteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const quoteId = this.getAttribute('data-id');
+                if (confirm('Are you sure you want to delete this quotation? This action cannot be undone.')) {
+                    window.location.href = `/admin/quotation/${quoteId}/delete`;
+                }
+            });
+        });
+        
+        const deleteClientButtons = document.querySelectorAll('.delete-client');
+        deleteClientButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const clientId = this.getAttribute('data-id');
+                if (confirm('Are you sure you want to delete this client? All associated quotations will also be deleted. This action cannot be undone.')) {
+                    window.location.href = `/admin/client/${clientId}/delete`;
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

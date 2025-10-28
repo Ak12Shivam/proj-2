@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}Waste Management Details | Quotation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="vertical-progress">
+            <div class="step-indicator step-complete" data-label="Service">1</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Info">2</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-active" data-label="Details">3</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Photos">4</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Summary">5</div>
+        </div>
+    </div>
+    <div class="mt-4"></div>
+    
+    <h2 class="fw-bold text-center mb-4">Request a Service Quote</h2>
+
+    <div class="card shadow p-4">
+        <div class="mb-4 text-center">
+            <h3 class="fw-bold mb-3">Waste Management Details</h3>
+            <p class="text-muted">
+                <span class="d-inline-flex align-items-center">
+                    <i class="fas fa-trash-alt text-success me-2"></i> Waste Management
+                </span>
+            </p>
+        </div>
+        
+        <form action="/quote/photos/waste" method="post" id="waste-form" class="space-y-6">
+            <!-- Hidden fields for client data -->
+            <input type="hidden" name="name" value="{{ client_data.name }}">
+            <input type="hidden" name="email" value="{{ client_data.email }}">
+            <input type="hidden" name="phone" value="{{ client_data.phone }}">
+            <input type="hidden" name="address" value="{{ client_data.address }}">
+            <input type="hidden" name="zone" value="{{ client_data.zone }}">
+            <input type="hidden" name="preferred_date" value="{{ client_data.preferred_date }}">
+            <input type="hidden" name="preferred_time" value="{{ client_data.preferred_time }}">
+            <input type="hidden" name="access_method" value="{{ client_data.access_method }}">
+            <input type="hidden" name="pets" value="{{ client_data.pets }}">
+            <input type="hidden" name="special_notes" value="{{ client_data.special_notes }}">
+            
+            <!-- Waste Type Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Type of Items *</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="waste_type" value="Furniture" class="form-check-input" required id="type-furniture">
+                            <label class="form-check-label" for="type-furniture">Furniture</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="waste_type" value="Mattress" class="form-check-input" id="type-mattress">
+                            <label class="form-check-label" for="type-mattress">Mattress</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="waste_type" value="Appliances" class="form-check-input" id="type-appliances">
+                            <label class="form-check-label" for="type-appliances">Appliances</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="waste_type" value="Debris" class="form-check-input" id="type-debris">
+                            <label class="form-check-label" for="type-debris">Debris/Construction Waste</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Volume Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Quantity or Volume *</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="volume" value="Small" class="form-check-input" required id="volume-small">
+                            <label class="form-check-label" for="volume-small">
+                                <span class="d-block fw-bold mb-1">Small</span>
+                                <small class="text-muted d-block">1-2 items or less than 50 cubic feet</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="volume" value="Medium" class="form-check-input" id="volume-medium">
+                            <label class="form-check-label" for="volume-medium">
+                                <span class="d-block fw-bold mb-1">Medium</span>
+                                <small class="text-muted d-block">3-5 items or 50-100 cubic feet</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="volume" value="Large" class="form-check-input" id="volume-large">
+                            <label class="form-check-label" for="volume-large">
+                                <span class="d-block fw-bold mb-1">Large</span>
+                                <small class="text-muted d-block">6+ items or over 100 cubic feet</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Access Method Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Item Access Method *</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="access_method" value="Ground" class="form-check-input" required id="access-ground">
+                            <label class="form-check-label" for="access-ground">
+                                <span class="d-block fw-bold mb-1">Ground Level</span>
+                                <small class="text-muted d-block">Items are on ground floor or outside</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="access_method" value="Elevator" class="form-check-input" id="access-elevator">
+                            <label class="form-check-label" for="access-elevator">
+                                <span class="d-block fw-bold mb-1">Elevator Access</span>
+                                <small class="text-muted d-block">Items are upstairs with elevator access</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="access_method" value="Stairs" class="form-check-input" id="access-stairs">
+                            <label class="form-check-label" for="access-stairs">
+                                <span class="d-block fw-bold mb-1">Stairs Only</span>
+                                <small class="text-muted d-block">Items are upstairs, stair access only</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOA Restrictions Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">HOA Restrictions (if applicable)</h4>
+                <div class="row">
+                    <div class="col-12">
+                        <label for="hoa_restrictions" class="form-label">Any HOA rules we should be aware of?</label>
+                        <textarea id="hoa_restrictions" name="hoa_restrictions" rows="2"
+                            class="form-control" 
+                            placeholder="Enter any HOA restrictions regarding removal, pickup times, or disposal requirements"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Reminder Section -->
+            <div class="alert alert-info d-flex align-items-center mb-4">
+                <i class="fas fa-info-circle fs-4 me-3"></i>
+                <div>
+                    <h5 class="fw-bold mb-1">Photo Required</h5>
+                    <p class="mb-0 small">
+                        In the next step, you'll be asked to upload photos of the items to be removed. 
+                        This helps us prepare the right equipment and team for your job.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/quote/core" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Continue<i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('waste-form');
+        
+        // Form validation
+        form.addEventListener('submit', function(event) {
+            const wasteType = document.querySelector('input[name="waste_type"]:checked')?.value;
+            const volume = document.querySelector('input[name="volume"]:checked')?.value;
+            const accessMethod = document.querySelector('input[name="access_method"]:checked')?.value;
+            
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (!wasteType) {
+                errorMessage = 'Please select a waste type';
+                isValid = false;
+            } else if (!volume) {
+                errorMessage = 'Please select a volume';
+                isValid = false;
+            } else if (!accessMethod) {
+                errorMessage = 'Please select an access method';
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                event.preventDefault();
+                alert(errorMessage);
+            }
+        });
+    });
+</script>
+{% endblock %}

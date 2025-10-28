@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Print Quotation #{{ quote.id }} - WC Cleaners{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">Quotation #{{ quote.id }}</h1>
+        <button onclick="window.print();" class="btn btn-primary">
+            <i class="fas fa-print"></i> Print
+        </button>
+    </div>
+    
+    <div class="card mb-4">
+        <div class="card-header bg-white">
+            <h5 class="card-title m-0">Quotation Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="fw-bold">Client Information</h6>
+                    <p>
+                        <strong>Name:</strong> {{ client.name }}<br>
+                        <strong>Email:</strong> {{ client.email }}<br>
+                        <strong>Phone:</strong> {{ client.phone }}<br>
+                        <strong>Address:</strong> {{ client.address }}<br>
+                        <strong>Zone:</strong> {{ client.zone }}
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="fw-bold">Service Details</h6>
+                    <p>
+                        <strong>Division:</strong> {{ quote.division }}<br>
+                        <strong>Status:</strong> {{ quote.status }}<br>
+                        <strong>Preferred Date:</strong> {{ quote.preferred_date }}<br>
+                        <strong>Preferred Time:</strong> {{ quote.preferred_time }}<br>
+                        <strong>Estimated Price:</strong> ${{ quote.estimated_price }}
+                    </p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <h6 class="fw-bold">Service Specifics</h6>
+            
+            {% if division == 'cleaning' %}
+                <div class="row">
+                    <div class="col-md-4">
+                        <p>
+                            <strong>Cleaning Type:</strong> {{ details.cleaning_type }}<br>
+                            <strong>Bedrooms:</strong> {{ details.bedrooms }}<br>
+                            <strong>Bathrooms:</strong> {{ details.bathrooms }}<br>
+                            <strong>Square Feet:</strong> {{ details.square_feet }}
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p>
+                            <strong>Condition Level:</strong> {{ details.condition_level }}<br>
+                            <strong>Inside Fridge:</strong> {{ 'Yes' if details.inside_fridge else 'No' }}<br>
+                            <strong>Inside Oven:</strong> {{ 'Yes' if details.inside_oven else 'No' }}<br>
+                            <strong>Interior Windows:</strong> {{ 'Yes' if details.interior_windows else 'No' }}
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p>
+                            <strong>Parking Type:</strong> {{ details.parking_type }}<br>
+                        </p>
+                    </div>
+                </div>
+            {% elif division == 'maintenance' %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>
+                            <strong>Category:</strong> {{ details.category }}<br>
+                            <strong>Materials Provided:</strong> {{ 'Yes' if details.materials_provided else 'No' }}<br>
+                            <strong>Ladder Required:</strong> {{ 'Yes' if details.ladder_required else 'No' }}
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p>
+                            <strong>Urgency:</strong> {{ details.urgency }}<br>
+                        </p>
+                        <p>
+                            <strong>Description:</strong><br>
+                            {{ details.description }}
+                        </p>
+                    </div>
+                </div>
+            {% elif division == 'waste' %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>
+                            <strong>Waste Type:</strong> {{ details.waste_type }}<br>
+                            <strong>Volume:</strong> {{ details.volume }}
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p>
+                            <strong>Access Method:</strong> {{ details.access_method }}<br>
+                            <strong>HOA Restrictions:</strong> {{ details.hoa_restrictions }}
+                        </p>
+                    </div>
+                </div>
+            {% endif %}
+            
+            {% if photos %}
+                <hr>
+                <h6 class="fw-bold">Photos</h6>
+                <div class="row">
+                    {% for photo in photos %}
+                        <div class="col-md-3 mb-3">
+                            <img src="/{{ photo.file_path }}" class="img-thumbnail" alt="Photo {{ loop.index }}">
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            {% if quote.special_notes %}
+                <hr>
+                <h6 class="fw-bold">Special Notes</h6>
+                <p>{{ quote.special_notes }}</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header bg-white">
+            <h5 class="card-title m-0">Terms & Conditions</h5>
+        </div>
+        <div class="card-body">
+            <p>This quotation is valid for 30 days from the date of issue. The price listed is an estimate and may be subject to change based on actual conditions found during service.</p>
+            <p>Additional charges may apply if additional work is required beyond what was specified in this quotation. Any such changes will be communicated and approved before proceeding.</p>
+            <p>Payment is due upon completion of service unless otherwise arranged.</p>
+        </div>
+        <div class="card-footer bg-white">
+            <p class="text-center mb-0">
+                <strong>WC Cleaners</strong><br>
+                123 Main St, Anytown, USA<br>
+                Phone: (555) 555-5555 | Email: info@wccleaners.com
+            </p>
+        </div>
+    </div>
+</div>
+
+<style media="print">
+    @page { size: auto; margin: 10mm; }
+    body { background-color: #fff; }
+    .container { width: 100%; max-width: none; }
+    .btn { display: none; }
+    a { text-decoration: none; color: #000; }
+    .card { border: none; }
+    .card-header, .card-footer { background-color: #fff !important; }
+    hr { border-color: #000; }
+</style>
+{% endblock %}

@@ -1,0 +1,178 @@
+/* Components CSS */
+
+/* Common max-width styles */
+.max-width-700 {
+    max-width: 700px;
+}
+
+/* Progress bar styles */
+.progress-bar-container {
+    height: 40px;
+}
+
+.progress-line {
+    height: 4px;
+    width: 100%;
+}
+
+.progress-line-active {
+    height: 4px;
+}
+
+/* Circular elements */
+.circle-icon {
+    width: 40px;
+    height: 40px;
+    z-index: 10;
+}
+
+.circle-icon-lg {
+    width: 70px;
+    height: 70px;
+}
+
+.circle-icon-xl {
+    width: 80px;
+    height: 80px;
+}
+
+/* Step labels */
+.step-label {
+    bottom: -30px;
+    width: 70px;
+    left: -15px;
+    text-align: center;
+}
+
+/* Divider lines */
+.divider-line {
+    height: 5px;
+}
+
+/* Decorative elements */
+.circle-decoration-lg {
+    width: 150px;
+    height: 150px;
+    transform: translate(30%, -30%);
+}
+
+.circle-decoration-xl {
+    width: 200px;
+    height: 200px;
+    transform: translate(-30%, 30%);
+}
+
+/* Image styles */
+.quote-preview-image {
+    max-height: 300px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Responsive image container */
+.image-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%; /* 4:3 Aspect Ratio */
+    overflow: hidden;
+}
+
+.image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive tables */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Responsive form groups */
+@media (max-width: 576px) {
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .circle-icon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .circle-icon-lg {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .circle-icon-xl {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .step-label {
+        bottom: -25px;
+        width: 60px;
+        left: -10px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Tablet adjustments */
+@media (max-width: 768px) {
+    .max-width-700 {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+    
+    .circle-decoration-lg {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .circle-decoration-xl {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* Desktop hover effects */
+@media (hover: hover) {
+    .hover-lift {
+        transition: transform 0.2s ease;
+    }
+    
+    .hover-lift:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* Touch device effects */
+@media (hover: none) {
+    .hover-lift:active {
+        transform: translateY(-2px);
+    }
+}
+
+/* Gradients */
+.gradient-primary {
+    background: linear-gradient(to bottom, rgba(52, 152, 219, 0.7), rgba(52, 152, 219, 0.2));
+}
+
+.gradient-warning {
+    background: linear-gradient(to bottom, rgba(243, 156, 18, 0.7), rgba(243, 156, 18, 0.2));
+}
+
+.gradient-success {
+    background: linear-gradient(to bottom, rgba(46, 204, 113, 0.7), rgba(46, 204, 113, 0.2));
+}
+
+/* Vendor prefixes for animations */
+.animated {
+    -webkit-animation-duration: 0.3s;
+    animation-duration: 0.3s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}

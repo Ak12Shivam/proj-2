@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}Cleaning Details | Quotation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="vertical-progress">
+            <div class="step-indicator step-complete" data-label="Service">1</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Info">2</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-active" data-label="Details">3</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Photos">4</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Summary">5</div>
+        </div>
+    </div>
+    <div class="mt-4"></div>
+    
+    <h2 class="fw-bold text-center mb-4">Request a Service Quote</h2>
+
+    <div class="card shadow p-4">
+        <div class="mb-4 text-center">
+            <h3 class="fw-bold mb-3">Cleaning Service Details</h3>
+            <p class="text-muted">
+                <span class="d-inline-flex align-items-center">
+                    <i class="fas fa-broom text-primary me-2"></i> Cleaning Services
+                </span>
+            </p>
+        </div>
+        
+        <form action="/quote/photos/cleaning" method="post" id="cleaning-form" class="space-y-6">
+            <!-- Hidden fields for client data -->
+            <input type="hidden" name="name" value="{{ client_data.name }}">
+            <input type="hidden" name="email" value="{{ client_data.email }}">
+            <input type="hidden" name="phone" value="{{ client_data.phone }}">
+            <input type="hidden" name="address" value="{{ client_data.address }}">
+            <input type="hidden" name="zone" value="{{ client_data.zone }}">
+            <input type="hidden" name="preferred_date" value="{{ client_data.preferred_date }}">
+            <input type="hidden" name="preferred_time" value="{{ client_data.preferred_time }}">
+            <input type="hidden" name="access_method" value="{{ client_data.access_method }}">
+            <input type="hidden" name="pets" value="{{ client_data.pets }}">
+            <input type="hidden" name="special_notes" value="{{ client_data.special_notes }}">
+            
+            <!-- Cleaning Type Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Type of Cleaning</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="cleaning_type" value="Basic" class="form-check-input" required id="type-basic">
+                            <label class="form-check-label" for="type-basic">Basic Cleaning</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="cleaning_type" value="Deep" class="form-check-input" id="type-deep">
+                            <label class="form-check-label" for="type-deep">Deep Cleaning</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="cleaning_type" value="Move-In" class="form-check-input" id="type-move">
+                            <label class="form-check-label" for="type-move">Move-In/Out</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="cleaning_type" value="Airbnb" class="form-check-input" id="type-airbnb">
+                            <label class="form-check-label" for="type-airbnb">Airbnb Turnover</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="radio" name="cleaning_type" value="Office" class="form-check-input" id="type-office">
+                            <label class="form-check-label" for="type-office">Office Cleaning</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Property Details Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Property Details</h4>
+                <!-- Condition Level -->
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-3">Condition Level *</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="form-check card shadow-sm p-3">
+                                <input type="radio" name="condition_level" value="Light" class="form-check-input" required id="condition-light">
+                                <label class="form-check-label" for="condition-light">Light (Regular)</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check card shadow-sm p-3">
+                                <input type="radio" name="condition_level" value="Medium" class="form-check-input" id="condition-medium">
+                                <label class="form-check-label" for="condition-medium">Medium (Moderate)</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check card shadow-sm p-3">
+                                <input type="radio" name="condition_level" value="Heavy" class="form-check-input" id="condition-heavy">
+                                <label class="form-check-label" for="condition-heavy">Heavy (Deep Clean)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="bedrooms" class="form-label">Bedrooms *</label>
+                        <select id="bedrooms" name="bedrooms" required class="form-select">
+                            <option value="" disabled selected>Select</option>
+                            <option value="0">0 (Studio)</option>
+                            <option value="1">1 Bedroom</option>
+                            <option value="2">2 Bedrooms</option>
+                            <option value="3">3 Bedrooms</option>
+                            <option value="4">4 Bedrooms</option>
+                            <option value="5">5 Bedrooms</option>
+                            <option value="6">6+ Bedrooms</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="bathrooms" class="form-label">Bathrooms *</label>
+                        <select id="bathrooms" name="bathrooms" required class="form-select">
+                            <option value="" disabled selected>Select</option>
+                            <option value="1">1 Bathroom</option>
+                            <option value="2">2 Bathrooms</option>
+                            <option value="3">3 Bathrooms</option>
+                            <option value="4">4 Bathrooms</option>
+                            <option value="5">5 Bathrooms</option>
+                            <option value="6">6 Bathrooms</option>
+                            <option value="7">7+ Bathrooms</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="square_feet" class="form-label">Approx. Square Footage *</label>
+                        <select id="square_feet" name="square_feet" required class="form-select">
+                            <option value="" disabled selected>Select</option>
+                            <option value="500">Less than 500 sq ft</option>
+                            <option value="1000">500-1000 sq ft</option>
+                            <option value="1500">1000-1500 sq ft</option>
+                            <option value="2000">1500-2000 sq ft</option>
+                            <option value="2500">2000-2500 sq ft</option>
+                            <option value="3000">2500-3000 sq ft</option>
+                            <option value="3500">3000+ sq ft</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Services Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Additional Services</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="checkbox" name="inside_fridge" class="form-check-input" id="service-fridge">
+                            <label class="form-check-label" for="service-fridge">Inside Fridge</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="checkbox" name="inside_oven" class="form-check-input" id="service-oven">
+                            <label class="form-check-label" for="service-oven">Inside Oven</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check card shadow-sm p-3">
+                            <input type="checkbox" name="interior_windows" class="form-check-input" id="service-windows">
+                            <label class="form-check-label" for="service-windows">Interior Windows</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parking Information Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Parking Information</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="parking_type" class="form-label">Parking Type</label>
+                        <select id="parking_type" name="parking_type" class="form-select">
+                            <option value="" disabled selected>Select if applicable</option>
+                            <option value="Street">Street Parking</option>
+                            <option value="Driveway">Driveway</option>
+                            <option value="Garage">Garage</option>
+                            <option value="Paid Lot">Paid Parking Lot</option>
+                            <option value="None">No Parking Available</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/quote/core" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Continue<i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('cleaning-form');
+        
+        // Form validation
+        form.addEventListener('submit', function(event) {
+            const cleaningType = document.querySelector('input[name="cleaning_type"]:checked')?.value;
+            const bedrooms = document.getElementById('bedrooms').value;
+            const bathrooms = document.getElementById('bathrooms').value;
+            const squareFeet = document.getElementById('square_feet').value;
+            const conditionLevel = document.querySelector('input[name="condition_level"]:checked')?.value;
+            
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (!cleaningType) {
+                errorMessage = 'Please select a cleaning type';
+                isValid = false;
+            } else if (!bedrooms) {
+                errorMessage = 'Please select the number of bedrooms';
+                isValid = false;
+            } else if (!bathrooms) {
+                errorMessage = 'Please select the number of bathrooms';
+                isValid = false;
+            } else if (!squareFeet) {
+                errorMessage = 'Please select the approximate square footage';
+                isValid = false;
+            } else if (!conditionLevel) {
+                errorMessage = 'Please select the condition level';
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                event.preventDefault();
+                alert(errorMessage);
+            }
+        });
+    });
+</script>
+{% endblock %}

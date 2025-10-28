@@ -1,0 +1,339 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Client Details - WC Cleaners{% endblock %}
+
+{% block head %}
+<style>
+    .client-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        padding: 2rem;
+        border-radius: 1rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .client-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        transform: translate(30%, -30%);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .stats-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-button {
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .action-button:hover {
+        transform: translateY(-2px);
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-weight: 500;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .quotation-table {
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .quotation-table th {
+        background-color: #f8fafc;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.875rem;
+        color: #475569;
+    }
+
+    .contact-info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .contact-info-item:last-child {
+        border-bottom: none;
+    }
+
+    .contact-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        background-color: #f0f9ff;
+        color: #3b82f6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-6 px-4">
+    <!-- Client Header -->
+    <div class="client-header text-white">
+        <div class="header-content">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">{{ client.name }}</h1>
+                    <p class="text-blue-100 text-lg">Client ID: #{{ client.id }}</p>
+                </div>
+                <div class="space-x-4">
+                    <a href="{{ url_for('admin_dashboard') }}" 
+                       class="action-button bg-white/10 hover:bg-white/20 text-white">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Dashboard</span>
+                    </a>
+                    <a href="{{ url_for('edit_client', client_id=client.id) }}" 
+                       class="action-button bg-white text-blue-600 hover:bg-blue-50">
+                        <i class="fas fa-edit"></i>
+                        <span>Edit Client</span>
+                    </a>
+                </div>
+            </div>
+    
+            <!-- Client Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="stats-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Quotes</p>
+                            <h3 class="text-2xl font-bold text-gray-900">{{ quotations|length }}</h3>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-file-alt text-blue-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Active Services</p>
+                            <h3 class="text-2xl font-bold text-gray-900">
+                                {{ quotations|selectattr('status', 'eq', 'Confirmed')|list|length }}
+                            </h3>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Client Since</p>
+                            <h3 class="text-2xl font-bold text-gray-900">{{ client.created_at.strftime('%b %Y') }}</h3>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-user-clock text-purple-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+        <!-- Client Information Card -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="p-6">
+                <h2 class="text-xl font-semibold mb-4">Contact Information</h2>
+                <div class="space-y-4">
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Email Address</p>
+                            <p class="font-medium">{{ client.email }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Phone Number</p>
+                            <p class="font-medium">{{ client.phone }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Address</p>
+                            <p class="font-medium">{{ client.address }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Service Zone</p>
+                            <p class="font-medium">{{ client.zone }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-6 py-4 flex justify-between items-center">
+                <a href="mailto:{{ client.email }}" class="action-button bg-blue-600 text-white hover:bg-blue-700">
+                    <i class="fas fa-envelope"></i>
+                    <span>Send Email</span>
+                </a>
+                <button onclick="deleteClient()" class="action-button bg-red-50 text-red-600 hover:bg-red-100">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Delete</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Quotation History -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold">Quotation History</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full quotation-table">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-4 text-left">Quote ID</th>
+                                <th class="px-6 py-4 text-left">Service</th>
+                                <th class="px-6 py-4 text-left">Date</th>
+                                <th class="px-6 py-4 text-left">Price</th>
+                                <th class="px-6 py-4 text-left">Status</th>
+                                <th class="px-6 py-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            {% if quotations %}
+                                {% for quote in quotations %}
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4">
+                                            <span class="font-medium">QW-{{ quote.id }}</span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                {% if quote.division == 'cleaning' %}
+                                                    <i class="fas fa-broom text-blue-500 mr-2"></i>
+                                                {% elif quote.division == 'maintenance' %}
+                                                    <i class="fas fa-tools text-yellow-500 mr-2"></i>
+                                                {% else %}
+                                                    <i class="fas fa-recycle text-green-500 mr-2"></i>
+                                                {% endif %}
+                                                {{ quote.division|title }}
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-calendar text-gray-400 mr-2"></i>
+                                                {{ quote.preferred_date }}
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="font-semibold">${{ quote.estimated_price }}</span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            {% if quote.status == 'Pending' %}
+                                                <span class="status-badge bg-yellow-100 text-yellow-800">
+                                                    <i class="fas fa-clock mr-1"></i> Pending
+                                                </span>
+                                            {% elif quote.status == 'Confirmed' %}
+                                                <span class="status-badge bg-green-100 text-green-800">
+                                                    <i class="fas fa-check mr-1"></i> Confirmed
+                                                </span>
+                                            {% elif quote.status == 'Completed' %}
+                                                <span class="status-badge bg-blue-100 text-blue-800">
+                                                    <i class="fas fa-check-double mr-1"></i> Completed
+                                                </span>
+                                            {% elif quote.status == 'Cancelled' %}
+                                                <span class="status-badge bg-red-100 text-red-800">
+                                                    <i class="fas fa-times mr-1"></i> Cancelled
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center justify-end space-x-3">
+                                                <a href="{{ url_for('admin_quotation', quote_id=quote.id) }}" 
+                                                   class="text-blue-600 hover:text-blue-800 transition-colors"
+                                                   title="View Details">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="{{ url_for('print_quotation', quote_id=quote.id) }}" 
+                                                   class="text-gray-600 hover:text-gray-800 transition-colors"
+                                                   title="Print Quote">
+                                                    <i class="fas fa-print"></i>
+                                                </a>
+                                                <button class="text-blue-600 hover:text-blue-800 transition-colors"
+                                                        title="Send to Email">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                                        <div class="flex flex-col items-center">
+                                            <i class="fas fa-file-alt text-4xl mb-2 text-gray-400"></i>
+                                            <p>No quotations found for this client</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function deleteClient() {
+    if (confirm('Are you sure you want to delete this client? This action cannot be undone and will delete all associated quotations.')) {
+        window.location.href = "{{ url_for('delete_client', client_id=client.id) }}";
+    }
+}
+</script>
+{% endblock %}

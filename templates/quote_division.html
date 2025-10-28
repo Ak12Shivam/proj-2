@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Service Type | Quotation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="vertical-progress">
+            <div class="step-indicator step-active" data-label="Service">1</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Info">2</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Details">3</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Photos">4</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Summary">5</div>
+        </div>
+    </div>
+
+    <!-- Page Header with Animation -->
+    <div class="mb-5 text-center" data-aos="fade-down" data-aos-duration="800">
+        <span class="badge bg-primary mb-3">Step 1 of 5</span>
+        <h2 class="display-5 fw-bold mb-3">Request a Service Quote</h2>
+        <p class="lead text-muted mx-auto max-width-700">
+            Start by selecting the service category that best fits your needs
+        </p>
+    </div>
+
+    <!-- Service Selection Cards -->
+    <div class="card shadow p-4 mb-5" data-aos="fade-up" data-aos-delay="200">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 mb-3 service-icon-wrapper">
+                <i class="fas fa-th-large text-primary fs-3"></i>
+            </div>
+            <h3 class="fw-bold mb-2">Select a Service Category</h3>
+            <p class="text-muted">Choose the type of service you need a quote for</p>
+        </div>
+        
+        <form action="/quote/core" method="post" id="division-form" class="row g-4 mt-4">
+            <!-- Cleaning Option -->
+            <div class="col-md-4">
+                <div class="card h-100 service-option border-hover shadow-hover position-relative overflow-hidden cursor-pointer" data-division="cleaning" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Card Top Color Bar -->
+                    <div class="bg-primary card-top-bar"></div>
+                    
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3 service-icon">
+                            <i class="fas fa-broom text-primary fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Cleaning Services</h5>
+                        <p class="text-muted small mb-4">
+                            Professional cleaning for homes, offices, move-in/out, and Airbnb properties
+                        </p>
+                        
+                        <ul class="list-unstyled text-start mb-4">
+                            <li class="d-flex align-items-center mb-2 small">
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span>Basic & Deep Cleaning</span>
+                            </li>
+                            <li class="d-flex align-items-center mb-2 small">
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span>Move-In/Out Services</span>
+                            </li>
+                            <li class="d-flex align-items-center small">
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span>Airbnb & Office Cleaning</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="d-none">
+                            <input type="radio" name="division" value="cleaning" id="cleaning-radio">
+                            <label for="cleaning-radio" class="visually-hidden">Cleaning Services</label>
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <div class="service-select-indicator py-2 px-3 bg-light text-muted rounded small text-center">
+                                <i class="fas fa-circle me-1 opacity-0 small"></i> Select
+                                <span>Click to select</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Maintenance Option -->
+            <div class="col-md-4">
+                <div class="card h-100 service-option border-hover shadow-hover position-relative overflow-hidden cursor-pointer" data-division="maintenance" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Card Top Color Bar -->
+                    <div class="bg-warning card-top-bar"></div>
+                    
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-warning bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3 service-icon">
+                            <i class="fas fa-tools text-warning fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Maintenance</h5>
+                        <p class="text-muted small mb-4">
+                            Expert maintenance and repair services from skilled professionals
+                        </p>
+                        
+                        <ul class="list-unstyled text-start mb-4">
+                            <li class="d-flex align-items-center mb-2 small">
+                                <i class="fas fa-check-circle text-warning me-2"></i>
+                                <span>Handyman Services</span>
+                            </li>
+                            <li class="d-flex align-items-center mb-2 small">
+                                <i class="fas fa-check-circle text-warning me-2"></i>
+                                <span>Plumbing & Electrical</span>
+                            </li>
+                            <li class="d-flex align-items-center small">
+                                <i class="fas fa-check-circle text-warning me-2"></i>
+                                <span>HVAC & General Repairs</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="d-none">
+                            <input type="radio" name="division" value="maintenance" id="maintenance-radio">
+                            <label for="maintenance-radio" class="visually-hidden">Maintenance</label>
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <div class="service-select-indicator py-2 px-3 bg-light text-muted rounded small text-center">
+                                <i class="fas fa-circle me-1 opacity-0 small"></i>
+                                <span>Click to select</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Waste Management Option -->
+            <div class="col-md-4">
+                <div class="card h-100 service-option border-hover shadow-hover position-relative overflow-hidden cursor-pointer" data-division="waste" data-aos="fade-up" data-aos-delay="300">
+                    <!-- Card Top Color Bar -->
+                    <div class="bg-success card-top-bar"></div>
+                    
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3 service-icon">
+                            <i class="fas fa-trash-alt text-success fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Waste Management</h5>
+                        <p class="text-muted small mb-4">
+                            Efficient removal of bulk trash, furniture, appliances, and debris
+                        </p>
+                        
+                        <ul class="list-unstyled text-start mb-4">
+                            <li class="d-flex align-items-center mb-2 small">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Furniture Removal</span>
+                            </li>
+                            <li class="d-flex align-items-center mb-2 small">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Appliance Disposal</span>
+                            </li>
+                            <li class="d-flex align-items-center small">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Bulk Debris Removal</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="d-none">
+                            <input type="radio" name="division" value="waste" id="waste-radio">
+                            <label for="waste-radio" class="visually-hidden">Waste Management</label>
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <div class="service-select-indicator py-2 px-3 bg-light text-muted rounded small text-center">
+                                <i class="fas fa-circle me-1 opacity-0 small"></i>
+                                <span>Click to select</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Continue Button -->
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+        <button type="submit" form="division-form" id="continue-btn" class="btn btn-secondary btn-lg d-inline-flex align-items-center" disabled>
+            <span class="me-2">Continue to Next Step</span>
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        <p class="text-muted small mt-3">Please select a service category to continue</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get all service options
+        const serviceOptions = document.querySelectorAll('.service-option');
+        const continueBtn = document.getElementById('continue-btn');
+        const divisionForm = document.getElementById('division-form');
+        
+        // Check URL for preselected service
+        const urlParams = new URLSearchParams(window.location.search);
+        const preselect = urlParams.get('preselect');
+        
+        if (preselect) {
+            const preselectOption = document.querySelector(`.service-option[data-division="${preselect}"]`);
+            if (preselectOption) {
+                selectService(preselectOption);
+            }
+        }
+        
+        // Add click event to each service option
+        serviceOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                selectService(this);
+            });
+        });
+        
+        // Continue button behavior is now handled by native form submission
+        continueBtn.addEventListener('click', function() {
+            this.innerHTML = '<span><i class="fas fa-circle-notch fa-spin me-2"></i> Processing...</span>';
+        });
+        
+        function selectService(selectedOption) {
+            // Get division type for color customization
+            const division = selectedOption.dataset.division;
+            
+            // Define Bootstrap color classes based on division type
+            const borderColor = division === 'cleaning' ? 'border-primary' : 
+                               division === 'maintenance' ? 'border-warning' : 'border-success';
+            
+            const bgColor = division === 'cleaning' ? 'bg-primary' : 
+                           division === 'maintenance' ? 'bg-warning' : 'bg-success';
+            
+            // Reset all options
+            serviceOptions.forEach(opt => {
+                opt.classList.remove('border-primary', 'border-warning', 'border-success', 'shadow');
+                
+                // Reset all indicators
+                const indicator = opt.querySelector('.service-select-indicator');
+                indicator.classList.remove('bg-primary', 'bg-warning', 'bg-success', 'text-white');
+                indicator.classList.add('bg-light', 'text-muted');
+                
+                // Hide check icon
+                const checkIcon = indicator.querySelector('i');
+                checkIcon.classList.add('opacity-0');
+                
+                // Update text
+                const textSpan = indicator.querySelector('span');
+                textSpan.textContent = 'Click to select';
+            });
+            
+            // Style the selected option
+            selectedOption.classList.add(borderColor, 'shadow');
+            
+            // Update the indicator
+            const indicator = selectedOption.querySelector('.service-select-indicator');
+            indicator.classList.remove('bg-light', 'text-muted');
+            indicator.classList.add(bgColor, 'text-white');
+            
+            // Show check icon
+            const checkIcon = indicator.querySelector('i');
+            checkIcon.classList.remove('opacity-0');
+            
+            // Update text
+            const textSpan = indicator.querySelector('span');
+            textSpan.textContent = 'Selected';
+            
+            // Check the radio button
+            const radio = document.getElementById(`${division}-radio`);
+            radio.checked = true;
+            
+            // Enable continue button
+            continueBtn.disabled = false;
+            continueBtn.classList.remove('btn-secondary');
+            continueBtn.classList.add('btn-primary');
+            
+            // Update the helper text
+            const helperText = continueBtn.nextElementSibling;
+            helperText.textContent = 'Click continue to proceed to the next step';
+            
+            // Update progress bar - find by class
+            const progressBar = document.querySelector('.position-absolute.top-50.start-0.translate-middle-y.bg-primary.rounded-pill');
+            if (progressBar) {
+                progressBar.style.width = '10%';
+                progressBar.classList.add('transition');
+            }
+            
+            // Add a subtle animation to the selected card
+            selectedOption.animate([
+                { transform: 'scale(1)' },
+                { transform: 'scale(1.03)' },
+                { transform: 'scale(1)' }
+            ], {
+                duration: 400,
+                easing: 'ease-in-out'
+            });
+        }
+    });
+</script>
+{% endblock %}

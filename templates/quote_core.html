@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Client Information | Quotation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="vertical-progress">
+            <div class="step-indicator step-complete" data-label="Service">1</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-active" data-label="Info">2</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Details">3</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Photos">4</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Summary">5</div>
+        </div>
+    </div>
+    <div class="mt-4"></div>
+    
+    <h2 class="fw-bold text-center mb-4">Request a Service Quote</h2>
+
+    <div class="card shadow p-4">
+        <div class="mb-4 text-center">
+            <h3 class="fw-bold mb-3">Client Information</h3>
+            <p class="text-muted">
+                {% if division == 'cleaning' %}
+                <span class="d-inline-flex align-items-center">
+                    <i class="fas fa-broom text-primary me-2"></i> Cleaning Services
+                </span>
+                {% elif division == 'maintenance' %}
+                <span class="d-inline-flex align-items-center">
+                    <i class="fas fa-tools text-warning me-2"></i> Maintenance Services
+                </span>
+                {% elif division == 'waste' %}
+                <span class="d-inline-flex align-items-center">
+                    <i class="fas fa-trash-alt text-success me-2"></i> Waste Management
+                </span>
+                {% endif %}
+            </p>
+        </div>
+        
+        <form action="/quote/branch/{{ division }}" method="post" id="core-form">
+            <!-- Hidden division field -->
+            <input type="hidden" name="division" value="{{ division }}">
+            
+            <!-- Contact Information Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Contact Information</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" id="name" name="name" required 
+                            class="form-control" 
+                            placeholder="Enter your full name">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" required 
+                            class="form-control" 
+                            placeholder="Enter your email address">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required 
+                            class="form-control" 
+                            placeholder="Enter your phone number">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location Information Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Service Location</h4>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="address" class="form-label">Complete Address *</label>
+                        <input type="text" id="address" name="address" required 
+                            class="form-control" 
+                            placeholder="Street address, apt/unit #, city, state, zip">
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Service Details Section -->
+            <div class="mb-4 pb-4 border-bottom">
+                <h4 class="fw-bold mb-3">Service Details</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="preferred_date" class="form-label">Preferred Date *</label>
+                        <input type="date" id="preferred_date" name="preferred_date" required 
+                            class="form-control" 
+                            min="{{ now }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="preferred_time" class="form-label">Preferred Time *</label>
+                        <input type="time" 
+                               id="preferred_time" 
+                               name="preferred_time" 
+                               required 
+                               class="form-control"
+                               min="08:00"
+                               max="20:00"
+                               step="1800">
+                        <small class="form-text text-muted">Business hours: 8:00 AM - 8:00 PM</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="access_method" class="form-label">Property Access Method *</label>
+                        <select id="access_method" name="access_method" required class="form-select">
+                            <option value="" disabled selected>Select access method</option>
+                            <option value="I will be present">I will be present</option>
+                            <option value="Key will be provided">Key will be provided</option>
+                            <option value="Lockbox">Lockbox</option>
+                            <option value="Building concierge">Building concierge</option>
+                            <option value="Other">Other (specify in notes)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="pets" class="form-label">Pets on Property</label>
+                        <input type="text" id="pets" name="pets" 
+                            class="form-control" 
+                            placeholder="Enter pet details or leave blank if none">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Notes Section -->
+            <div class="mb-4">
+                <label for="special_notes" class="form-label">Special Notes or Instructions</label>
+                <textarea id="special_notes" name="special_notes" rows="3" 
+                    class="form-control" 
+                    placeholder="Enter any special instructions or details we should know"></textarea>
+            </div>
+            
+            <div class="mt-4 d-flex justify-content-between">
+                <a href="/quote/division" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Back
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Continue <i class="fas fa-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get today's date in YYYY-MM-DD format for the date input min attribute
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        
+        const todayStr = `${year}-${month}-${day}`;
+        document.getElementById('preferred_date').setAttribute('min', todayStr);
+        
+        // Form validation with Bootstrap
+        const form = document.getElementById('core-form');
+        form.addEventListener('submit', function(event) {
+            // Remove any existing alert messages
+            const existingAlerts = document.querySelectorAll('.alert');
+            existingAlerts.forEach(alert => alert.remove());
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const preferredDate = document.getElementById('preferred_date').value;
+            const preferredTime = document.getElementById('preferred_time').value;
+            const accessMethod = document.getElementById('access_method').value;
+            
+            let isValid = true;
+            let errorFields = [];
+            
+            // Validate each field
+            if (!name) {
+                errorFields.push({field: 'name', message: 'Please enter your full name'});
+                isValid = false;
+            }
+            
+            if (!email) {
+                errorFields.push({field: 'email', message: 'Please enter your email address'});
+                isValid = false;
+            }
+            
+            if (!phone) {
+                errorFields.push({field: 'phone', message: 'Please enter your phone number'});
+                isValid = false;
+            }
+            
+            if (!address) {
+                errorFields.push({field: 'address', message: 'Please enter your complete address'});
+                isValid = false;
+            }
+            
+            
+            if (!preferredDate) {
+                errorFields.push({field: 'preferred_date', message: 'Please select your preferred date'});
+                isValid = false;
+            }
+            
+            if (!preferredTime) {
+                errorFields.push({field: 'preferred_time', message: 'Please select your preferred time'});
+                isValid = false;
+            }
+            
+            if (!accessMethod) {
+                errorFields.push({field: 'access_method', message: 'Please select an access method'});
+                isValid = false;
+            }
+            
+            // If validation fails, show error and prevent form submission
+            if (!isValid) {
+                event.preventDefault();
+                
+                // Reset all form fields to valid state
+                document.querySelectorAll('.form-control, .form-select').forEach(el => {
+                    el.classList.remove('is-invalid');
+                });
+                
+                // Mark invalid fields and create feedback
+                errorFields.forEach(error => {
+                    const field = document.getElementById(error.field);
+                    field.classList.add('is-invalid');
+                    
+                    // Create feedback element
+                    const feedback = document.createElement('div');
+                    feedback.className = 'invalid-feedback';
+                    feedback.textContent = error.message;
+                    
+                    // Add feedback after the field
+                    field.parentNode.appendChild(feedback);
+                });
+                
+                // Create alert message
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
+                alertDiv.role = 'alert';
+                alertDiv.innerHTML = `
+                    <strong>Please correct the following issues:</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <ul class="mb-0 mt-2">
+                        ${errorFields.map(err => `<li>${err.message}</li>`).join('')}
+                    </ul>
+                `;
+                
+                // Insert alert at the top of the form
+                form.prepend(alertDiv);
+                
+                // Scroll to the first error
+                errorFields[0].field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    });
+</script>
+{% endblock %}

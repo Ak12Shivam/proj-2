@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Testimonial - WOCCO{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-5">Share Your Experience</h1>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form action="{{ url_for('submit_testimonial') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Your Location *</label>
+                            <input type="text" class="form-control" id="location" name="location" 
+                                   placeholder="City, State" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="service_type" class="form-label">Service Type *</label>
+                            <select class="form-select" id="service_type" name="service_type" required>
+                                <option value="" selected disabled>Select a service...</option>
+                                <option value="Cleaning">Home Cleaning</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Waste">Waste Removal</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Your Rating *</label>
+                            <div class="rating">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rating" id="rating5" value="5" checked>
+                                    <label class="form-check-label" for="rating5">5 Stars</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rating" id="rating4" value="4">
+                                    <label class="form-check-label" for="rating4">4 Stars</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rating" id="rating3" value="3">
+                                    <label class="form-check-label" for="rating3">3 Stars</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rating" id="rating2" value="2">
+                                    <label class="form-check-label" for="rating2">2 Stars</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="rating" id="rating1" value="1">
+                                    <label class="form-check-label" for="rating1">1 Star</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="content" class="form-label">Your Testimonial *</label>
+                            <textarea class="form-control" id="content" name="content" rows="5" required
+                                      placeholder="Please share your experience with our service..."></textarea>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="text-muted small mb-3">
+                                By submitting this testimonial, you agree that it may be displayed on our website. 
+                                All testimonials are reviewed before publishing.
+                            </p>
+                            <button type="submit" class="btn btn-primary px-5">Submit Testimonial</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

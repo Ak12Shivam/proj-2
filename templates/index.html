@@ -1,0 +1,468 @@
+{% extends "base.html" %}
+
+{% block title %}Home - WOCCO{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                <span class="badge bg-primary mb-3 px-3 py-2">Professional Cleaning Services</span>
+                <h1 class="display-4 fw-bold mb-4">Quality Cleaning & Maintenance Services</h1>
+                <p class="lead mb-4">Get accurate quotes for professional cleaning, maintenance, and waste removal services tailored to your specific needs.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('quote_division') }}" class="btn btn-custom-primary btn-lg">
+                        <i class="fas fa-clipboard-list me-2"></i>Get a Quote
+                    </a>
+                    <a href="#services" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>Our Services
+                    </a>
+                </div>
+                
+                <!-- Trust indicators -->
+                <div class="row mt-5">
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-success bg-opacity-10 p-2 me-2">
+                                <i class="fas fa-check text-success"></i>
+                            </div>
+                            <span>Licensed</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-info bg-opacity-10 p-2 me-2">
+                                <i class="fas fa-shield-alt text-info"></i>
+                            </div>
+                            <span>Insured</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning bg-opacity-10 p-2 me-2">
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <span>5-Star Rated</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-2 me-2">
+                                <i class="fas fa-history text-primary"></i>
+                            </div>
+                            <span>Fast Response</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="position-relative">
+                    <img src="{{ url_for('static', filename='images/image.png') }}" 
+                         alt="Professional Cleaning Service" class="img-fluid rounded-3 shadow">
+                    <div class="position-absolute bottom-0 end-0 bg-white p-4 rounded-3 shadow-lg m-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="d-flex align-items-center">
+                            <div class="display-4 text-success me-3">
+                                <i class="fas fa-thumbs-up"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">100% Satisfaction</h5>
+                                <p class="mb-0 text-muted small">Guaranteed service quality</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quote Process Preview -->
+<section class="py-4 bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm position-relative overflow-hidden" data-aos="fade-up">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-5">
+                                <img src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" 
+                                    alt="Professional cleaning service" class="rounded-3 w-100 mb-4 mb-md-0">
+                            </div>
+                            <div class="col-md-7">
+                                <h4 class="fw-bold mb-3">Get Your Quote in 3 Easy Steps</h4>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary rounded-circle p-2 me-2 text-white">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span>Select Your Service</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary rounded-circle p-2 me-2 text-white">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span>Provide Service Details</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-primary rounded-circle p-2 me-2 text-white">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span>Get Instant Quote</span>
+                                </div>
+                                <a href="/quote/division" class="btn btn-primary">
+                                    <i class="fas fa-clipboard-list me-2"></i>Start My Quote
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary px-3 py-2 mb-3">Our Services</span>
+            <h2 class="display-5 fw-bold mb-3">Professional Solutions for Your Needs</h2>
+            <p class="lead text-muted mx-auto section-description">
+                We provide comprehensive services to meet all your requirements with professional expertise and attention to detail
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Cleaning Services Card -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 service-card">
+                    <div class="position-relative">
+                        <div class="card-img-overlay cleaning-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                            alt="Cleaning Services" class="card-img-top">
+                        <div class="position-absolute top-0 start-0 p-3">
+                            <div class="bg-white rounded-3 p-2 shadow-sm">
+                                <i class="fas fa-broom text-primary fs-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Cleaning Services</h3>
+                        <p class="card-text text-muted">
+                            Professional cleaning services for homes, offices, and special occasions with meticulous attention to detail.
+                        </p>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Basic & Deep Cleaning</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Move-In/Out Services</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Airbnb & Office Cleaning</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer border-0 bg-transparent pb-4">
+                        <a href="/quote/division?preselect=cleaning" class="btn btn-primary w-100">
+                            <i class="fas fa-clipboard-list me-2"></i>Get Cleaning Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Services Card -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100 service-card">
+                    <div class="position-relative">
+                        <div class="card-img-overlay maintenance-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" 
+                            alt="Maintenance Services" class="card-img-top">
+                        <div class="position-absolute top-0 start-0 p-3">
+                            <div class="bg-white rounded-3 p-2 shadow-sm">
+                                <i class="fas fa-tools text-warning fs-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Maintenance Services</h3>
+                        <p class="card-text text-muted">
+                            Expert maintenance and repair services from skilled professionals for your home or business.
+                        </p>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Handyman Services</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Plumbing & Electrical</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Painting & Regrouting</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer border-0 bg-transparent pb-4">
+                        <a href="/quote/division?preselect=maintenance" class="btn btn-warning text-white w-100">
+                            <i class="fas fa-clipboard-list me-2"></i>Get Maintenance Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waste Management Card -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card h-100 service-card">
+                    <div class="position-relative">
+                        <div class="card-img-overlay waste-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" 
+                            alt="Waste Management" class="card-img-top">
+                        <div class="position-absolute top-0 start-0 p-3">
+                            <div class="bg-white rounded-3 p-2 shadow-sm">
+                                <i class="fas fa-trash-alt text-success fs-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold">Waste Management</h3>
+                        <p class="card-text text-muted">
+                            Efficient removal of bulk trash, furniture, appliances, and debris in compliance with regulations.
+                        </p>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Furniture Removal</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Appliance Disposal</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Bulk Debris Removal</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer border-0 bg-transparent pb-4">
+                        <a href="/quote/division?preselect=waste" class="btn btn-success w-100">
+                            <i class="fas fa-clipboard-list me-2"></i>Get Waste Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-secondary px-3 py-2 mb-3">Why Choose Us</span>
+            <h2 class="display-5 fw-bold mb-3">WOCCO Quote Request</h2>
+            <p class="lead text-muted mx-auto section-description">
+                We're committed to providing exceptional service with transparency, quality, and customer satisfaction
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                <div class="card h-100 border-0 shadow-sm rounded-3 card-hover">
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 mx-auto mb-4 icon-circle">
+                            <i class="fas fa-clock text-primary fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Quick Response</h4>
+                        <p class="text-muted">We respond to all quote requests within 48 hours, with most answered same-day.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                <div class="card h-100 border-0 shadow-sm rounded-3 card-hover">
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 mx-auto mb-4 icon-circle">
+                            <i class="fas fa-shield-alt text-primary fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Licensed & Insured</h4>
+                        <p class="text-muted">All our professionals are fully licensed and insured, providing peace of mind with every service.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                <div class="card h-100 border-0 shadow-sm rounded-3 card-hover">
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 mx-auto mb-4 icon-circle">
+                            <i class="fas fa-dollar-sign text-primary fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Transparent Pricing</h4>
+                        <p class="text-muted">No hidden fees or surprise charges after service. What you see is what you pay.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                <div class="card h-100 border-0 shadow-sm rounded-3 card-hover">
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 mx-auto mb-4 icon-circle">
+                            <i class="fas fa-star text-primary fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Satisfaction Guarantee</h4>
+                        <p class="text-muted">We're not happy until you're completely satisfied with the results of our service.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary px-3 py-2 mb-3">Testimonials</span>
+            <h2 class="display-5 fw-bold mb-3">What Our Customers Say</h2>
+            <p class="lead text-muted mx-auto section-description">
+                Read about real experiences from our satisfied customers
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 testimonial-card">
+                    <div class="card-body">
+                        <div class="mb-3 star-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text mb-4 fst-italic">"The cleaning service was exceptional! The team was professional, thorough, and finished ahead of schedule. I'll definitely use QuoteWizard again."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Customer photo" class="testimonial-avatar me-3">
+                            <div>
+                                <h5 class="mb-0 fw-bold">Sarah Johnson</h5>
+                                <p class="text-muted small mb-0">Cleaning Service Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100 testimonial-card">
+                    <div class="card-body">
+                        <div class="mb-3 star-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text mb-4 fst-italic">"Quick response to my maintenance request and the handyman was incredibly skilled. Fixed my plumbing issues in no time. Highly recommend!"</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer photo" class="testimonial-avatar me-3">
+                            <div>
+                                <h5 class="mb-0 fw-bold">Michael Thompson</h5>
+                                <p class="text-muted small mb-0">Maintenance Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card h-100 testimonial-card">
+                    <div class="card-body">
+                        <div class="mb-3 star-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="card-text mb-4 fst-italic">"The waste removal team was prompt and efficient. They removed all the construction debris quickly and even cleaned up afterward. Great service!"</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Customer photo" class="testimonial-avatar me-3">
+                            <div>
+                                <h5 class="mb-0 fw-bold">Jessica Rivera</h5>
+                                <p class="text-muted small mb-0">Waste Management Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5">
+    <div class="container py-5">
+        <div class="card border-0 rounded-4 overflow-hidden bg-primary text-white shadow-lg" data-aos="fade-up">
+            <div class="card-body p-0">
+                <div class="row g-0">
+                    <div class="col-lg-8 p-5">
+                        <h2 class="display-5 fw-bold mb-4">Ready to Get Started?</h2>
+                        <p class="lead mb-4 opacity-90">
+                            Get your personalized service quote in minutes. Our step-by-step process makes it easy to receive an accurate estimate for your specific needs.
+                        </p>
+                        <a href="/quote/division" class="btn btn-light btn-lg px-4 fw-bold text-primary">
+                            Request Quote Now <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 d-flex align-items-center p-4">
+                        <div class="card rounded-4 w-100">
+                            <div class="card-body p-4">
+                                <h4 class="fw-bold mb-3">Need Immediate Assistance?</h4>
+                                <p class="text-muted mb-4">Our customer service team is ready to help you with any questions.</p>
+                                
+                                <div class="mb-3">
+                                    <a href="tel:5551234567" class="text-decoration-none d-flex align-items-center text-primary">
+                                        <span class="bg-primary bg-opacity-10 p-2 rounded-circle me-3">
+                                            <i class="fas fa-phone"></i>
+                                        </span>
+                                        <span class="fw-medium">+1 3057615215</span>
+                                    </a>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <a href="mailto:info@quotewizard.com" class="text-decoration-none d-flex align-items-center text-primary">
+                                        <span class="bg-primary bg-opacity-10 p-2 rounded-circle me-3">
+                                            <i class="fas fa-envelope"></i>
+                                        </span>
+                                        <span class="fw-medium">support@worldclasscleaning.com</span>
+                                    </a>
+                                </div>
+                                
+                                <div>
+                                    <div class="d-flex align-items-center text-primary">
+                                        <span class="bg-primary bg-opacity-10 p-2 rounded-circle me-3">
+                                            <i class="fas fa-clock"></i>
+                                        </span>
+                                        <span class="fw-medium">Mon-Fri: 8AM-6PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

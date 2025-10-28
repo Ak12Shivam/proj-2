@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Quote Confirmation | World Class Cleaning{% endblock %}
+
+{% block head %}
+<style>
+    .success-animation {
+        animation: successPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes successPop {
+        0% { transform: scale(0.8); opacity: 0; }
+        40% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    .fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .service-badge {
+        background: rgba(210, 175, 88, 0.1);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(173, 37, 37, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+    }
+    .detail-card {
+        background: linear-gradient(145deg, #66a485 0%, #f8fafc 100%);
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+    .detail-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    .step-card {
+        border-left: 4px solid #10B981;
+        transition: all 0.3s ease;
+    }
+    .step-card:hover {
+        background-color: #345c84;
+    }
+    .fade-in-1 { animation: fadeIn 0.8s ease-out; animation-delay: 0.2s; }
+    .fade-in-2 { animation: fadeIn 0.8s ease-out; animation-delay: 0.4s; }
+    .fade-in-3 { animation: fadeIn 0.8s ease-out; animation-delay: 0.6s; }
+    .fade-in-4 { animation: fadeIn 0.8s ease-out; animation-delay: 0.8s; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-4xl mx-auto px-4 py-12">
+        <!-- Main Card -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <!-- Hero Section -->
+            <div class="relative bg-gradient-to-br from-blue-700 to-indigo-800 p-8 md:p-12">
+                <div class="absolute inset-0 bg-pattern opacity-10"></div>
+                <div class="relative z-10">
+                    <!-- Success Icon -->
+                    <div class="success-animation mb-8">
+                        <div class="w-28 h-28 bg-white rounded-full shadow-lg flex items-center justify-center mx-auto">
+                            <i class="fas fa-check-circle text-blue-600 text-6xl"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Service Type -->
+                    <div class="text-center text-white">
+                        <div class="service-badge inline-flex items-center space-x-2 mb-4">
+                            {% if division == 'cleaning' %}
+                                <i class="fas fa-broom"></i>
+                            {% elif division == 'maintenance' %}
+                                <i class="fas fa-tools"></i>
+                            {% elif division == 'waste' %}
+                                <i class="fas fa-recycle"></i>
+                            {% endif %}
+                            <span class="text-lg">{{ division|title }} Services</span>
+                        </div>
+                        <p class="text-xl font-light">Thank you for choosing World Class Cleaning</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="p-8 md:p-12">
+                <!-- Key Information Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 fade-in-1">
+                    <!-- Reference Information -->
+                    <div class="detail-card rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-hashtag text-emerald-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Reference Details</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Quote ID</p>
+                                <p class="text-lg font-semibold text-emerald-600">QW-{{ quotation_id }}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Submitted On</p>
+                                <p class="text-gray-900">{{ now }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appointment Information -->
+                    <div class="detail-card rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-calendar-alt text-blue-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Schedule Details</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Requested Date</p>
+                                <p class="text-gray-900">{{ client_data.preferred_date }}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Preferred Time</p>
+                                <p class="text-gray-900">{{ client_data.preferred_time }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Notification -->
+                <div class="mb-12 fade-in-2">
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-blue-900">Confirmation Sent</h3>
+                                <p class="text-blue-800 mt-1">
+                                    A detailed confirmation has been sent to <strong>{{ client_data.email }}</strong>
+                                </p>
+                                <p class="text-blue-600 text-sm mt-2">
+                                    Please check your email for complete service request details. If you don't see it, 
+                                    check your spam folder or contact our support team.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Timeline -->
+                <div class="mb-12 fade-in-3">
+                    <h2 class="text-2xl font-bold mb-6">What Happens Next?</h2>
+                    <div class="space-y-4">
+                        <div class="step-card bg-white rounded-lg p-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-gray-900">1. Initial Review</h3>
+                            <p class="text-gray-600 mt-2">Our service team will review your requirements within 4 business hours</p>
+                        </div>
+                        <div class="step-card bg-white rounded-lg p-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-gray-900">2. Quote Preparation</h3>
+                            <p class="text-gray-600 mt-2">We'll prepare a detailed quote based on your specific service needs</p>
+                        </div>
+                        <div class="step-card bg-white rounded-lg p-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-gray-900">3. Quote Delivery</h3>
+                            <p class="text-gray-600 mt-2">You'll receive the final quote via email within 24-48 hours</p>
+                        </div>
+                        <div class="step-card bg-white rounded-lg p-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-gray-900">4. Service Scheduling</h3>
+                            <p class="text-gray-600 mt-2">Upon your approval, we'll confirm your preferred service date and time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="fade-in-4">
+                    <div class="bg-gray-50 rounded-xl p-8 text-center border border-gray-200">
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-headset text-emerald-600 text-2xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2">Need Assistance?</h2>
+                        <p class="text-gray-600 mb-6 max-w-md mx-auto">
+                            Our customer support team is available Monday through Friday, 9 AM to 5 PM EST.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="mailto:support@worldclasscleaning.com" 
+                               class="inline-flex items-center px-6 py-3 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-colors duration-200">
+                                <i class="fas fa-envelope mr-2"></i>
+                                Email Support
+                            </a>
+                            <a href="tel:1-800-123-4567" 
+                               class="inline-flex items-center px-6 py-3 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors duration-200">
+                                <i class="fas fa-phone-alt mr-2"></i>
+                                Call Us
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="text-center mt-8">
+                        <a href="{{ url_for('index') }}" class="inline-flex items-center ">
+                            <i class="fas fa-home mr-3"></i>
+                            <span class="font-medium">Back to Homepage</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+{% endblock %}

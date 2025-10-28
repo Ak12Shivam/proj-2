@@ -1,0 +1,488 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Photos | Quotation{% endblock %}
+
+{% block head %}
+<style>
+    .media-preview {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        position: relative;
+    }
+    .media-preview.video {
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .media-preview.video::after {
+        content: '\f144';
+        font-family: 'Font Awesome 5 Free';
+        position: absolute;
+        color: white;
+        font-size: 2rem;
+        opacity: 0.8;
+    }
+    .media-drop-area {
+        border: 2px dashed #ccc;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .media-drop-area:hover {
+        border-color: #38bdf8;
+        background-color: #f0f9ff;
+    }
+    .media-drop-area.highlight {
+        border-color: #0ea5e9;
+        background-color: #e0f2fe;
+    }
+    .media-type-tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1rem;
+        gap: 1rem;
+    }
+    .media-type-tab {
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .media-type-tab.active {
+        background: #38bdf8;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto photo-upload-container content-container">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="vertical-progress">
+            <div class="step-indicator step-complete" data-label="Service">1</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Info">2</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-complete" data-label="Details">3</div>
+            <div class="step-line line-active"></div>
+            <div class="step-indicator step-active" data-label="Photos">4</div>
+            <div class="step-line line-incomplete"></div>
+            <div class="step-indicator step-incomplete" data-label="Summary">5</div>
+        </div>
+    </div>
+    
+    <div class="page-header p-6 rounded-lg mb-6">
+        <h2 class="text-2xl font-bold text-center">Request a Service Quote</h2>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="mb-6">
+            <h3 class="text-xl font-semibold mb-2 text-center">Upload Photos</h3>
+            <p class="text-center text-gray-600">
+                {% if division == 'cleaning' %}
+                <span class="inline-flex items-center">
+                    <i class="fas fa-broom text-blue-600 mr-2"></i> Cleaning Services
+                </span>
+                {% elif division == 'maintenance' %}
+                <span class="inline-flex items-center">
+                    <i class="fas fa-tools text-yellow-600 mr-2"></i> Maintenance Services
+                </span>
+                {% elif division == 'waste' %}
+                <span class="inline-flex items-center">
+                    <i class="fas fa-trash-alt text-green-600 mr-2"></i> Waste Management
+                </span>
+                {% endif %}
+            </p>
+        </div>
+        
+        <form action="/quote/summary" method="post" enctype="multipart/form-data" id="photo-form" class="space-y-6">
+            <!-- Hidden fields for client data -->
+            <input type="hidden" name="division" value="{{ division }}">
+            <input type="hidden" name="name" value="{{ client_data.name }}">
+            <input type="hidden" name="email" value="{{ client_data.email }}">
+            <input type="hidden" name="phone" value="{{ client_data.phone }}">
+            <input type="hidden" name="address" value="{{ client_data.address }}">
+            <input type="hidden" name="zone" value="{{ client_data.zone }}">
+            <input type="hidden" name="preferred_date" value="{{ client_data.preferred_date }}">
+            <input type="hidden" name="preferred_time" value="{{ client_data.preferred_time }}">
+            <input type="hidden" name="access_method" value="{{ client_data.access_method }}">
+            <input type="hidden" name="pets" value="{{ client_data.pets }}">
+            <input type="hidden" name="special_notes" value="{{ client_data.special_notes }}">
+            
+            <!-- Hidden field for branch data -->
+            <input type="hidden" name="branch_data" value='{{ branch_data|tojson }}'>
+            <input type="hidden" name="estimated_price" value="{{ estimated_price }}">
+            
+            <!-- Photo Upload Instructions -->
+            <div class="border-b pb-6">
+                <h4 class="text-lg font-medium mb-4">Photo Instructions</h4>
+                
+                {% if division == 'cleaning' and branch_data.condition_level == 'Heavy' %}
+                <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-100 mb-4">
+                    <p class="font-medium text-yellow-800 mb-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> Photo Required
+                    </p>
+                    <p class="text-sm text-yellow-700">
+                        For Heavy condition cleaning, at least one photo of the areas to be cleaned is required.
+                    </p>
+                </div>
+                {% elif division == 'maintenance' %}
+                <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-100 mb-4">
+                    <p class="font-medium text-yellow-800 mb-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> Photo Required
+                    </p>
+                    <p class="text-sm text-yellow-700">
+                        For all maintenance services, at least one photo of the area requiring service is required.
+                    </p>
+                </div>
+                {% elif division == 'waste' %}
+                <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-100 mb-4">
+                    <p class="font-medium text-yellow-800 mb-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> Photo Required
+                    </p>
+                    <p class="text-sm text-yellow-700">
+                        For all waste removal services, at least one photo of the items to be removed is required.
+                    </p>
+                </div>
+                {% else %}
+                <p class="text-gray-600 mb-4">
+                    Photos help us better understand your needs and prepare for the service.
+                    While optional for this service, they're highly recommended.
+                </p>
+                {% endif %}
+                
+                <ul class="list-disc list-inside text-gray-600 text-sm space-y-1 mb-4">
+                    <li>Upload up to 5 photos or 2 short videos</li>
+                    <li>Include wide shots to show overall space</li>
+                    <li>Include close-ups of problem areas or items</li>
+                    <li>Make sure the area is well-lit</li>
+                    <li>Videos should be 30 seconds or less</li>
+                </ul>
+            </div>
+            
+            <!-- Media Upload Area -->
+            <div class="border-b pb-6">
+                <h4 class="text-lg font-medium mb-4">Upload Media</h4>
+                
+                <div class="media-type-tabs">
+                    <div class="media-type-tab active" data-type="photo">
+                        <i class="fas fa-image mr-2"></i>Photos
+                    </div>
+                    <div class="media-type-tab" data-type="video">
+                        <i class="fas fa-video mr-2"></i>Videos
+                    </div>
+                </div>
+                
+                <div id="photo-upload" class="media-upload">
+                    <div id="photo-drop-area" class="media-drop-area mb-4">
+                        <div id="photo-drop-instructions">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                            <p class="text-gray-600">Drag photos here or click to select</p>
+                            <p class="text-gray-400 text-sm">Accepted formats: JPG, PNG (max 5MB each)</p>
+                        </div>
+                        <label for="photo-input" class="sr-only">Upload photos</label>
+                        <input type="file" id="photo-input" name="photo0" class="hidden" accept="image/png, image/jpeg" onchange="handlePhotoSelect(this)" title="Upload photos" aria-label="Upload photos">
+                    </div>
+                </div>
+                
+                <div id="video-upload" class="media-upload hidden">
+                    <div id="video-drop-area" class="media-drop-area mb-4">
+                        <div id="video-drop-instructions">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                            <p class="text-gray-600">Drag videos here or click to select</p>
+                            <p class="text-gray-400 text-sm">Accepted formats: MP4, MOV (max 50MB each, 30 sec)</p>
+                        </div>
+                        <label for="video-input" class="sr-only">Upload videos</label>
+                        <input type="file" id="video-input" name="video0" class="hidden" accept="video/mp4,video/quicktime" onchange="handleVideoSelect(this)" title="Upload videos" aria-label="Upload videos">
+                    </div>
+                </div>
+                
+                <!-- Additional media inputs will be added dynamically -->
+                <div id="additional-media"></div>
+                
+                <!-- Media Previews -->
+                <div id="media-previews" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mt-4">
+                    <!-- Media previews will be added here -->
+                </div>
+            </div>
+            
+            <div class="mt-8 flex justify-between">
+                <a href="/quote/branch/{{ division }}" class="btn-secondary">Back</a>
+                <button type="submit" id="continue-btn" class="btn-primary">Continue to Summary</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('photo-form');
+        const photoDropArea = document.getElementById('photo-drop-area');
+        const videoDropArea = document.getElementById('video-drop-area');
+        const photoInput = document.getElementById('photo-input');
+        const videoInput = document.getElementById('video-input');
+        const mediaPreviews = document.getElementById('media-previews');
+        const additionalMedia = document.getElementById('additional-media');
+        const continueBtn = document.getElementById('continue-btn');
+        const mediaTabs = document.querySelectorAll('.media-type-tab');
+        
+        let photoCount = 0;
+        let videoCount = 0;
+        const maxPhotos = 5;
+        const maxVideos = 2;
+        const maxVideoLength = 30; // seconds
+        const maxVideoSize = 50 * 1024 * 1024; // 50MB
+        
+        // Check if media is required
+        const division = "{{ division }}";
+        const conditionLevel = "{{ branch_data.condition_level if division == 'cleaning' else '' }}";
+        const mediaRequired = 
+            division === "maintenance" || 
+            division === "waste" || 
+            (division === "cleaning" && conditionLevel === "Heavy");
+            
+        // Switch between photo and video tabs
+        mediaTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const type = this.dataset.type;
+                
+                // Update active tab
+                mediaTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show/hide upload areas
+                document.getElementById('photo-upload').classList.toggle('hidden', type !== 'photo');
+                document.getElementById('video-upload').classList.toggle('hidden', type !== 'video');
+            });
+        });
+        
+        // Handle photo selection
+        function handlePhotoSelect(input) {
+            const files = Array.from(input.files);
+            
+            files.forEach(file => {
+                if (photoCount >= maxPhotos) {
+                    alert(`Maximum ${maxPhotos} photos allowed`);
+                    return;
+                }
+                
+                if (!file.type.match('image.*')) {
+                    alert('Please upload only image files (JPG, PNG)');
+                    return;
+                }
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Photo size should not exceed 5MB');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Create preview
+                    const preview = document.createElement('div');
+                    preview.className = 'media-preview';
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" class="rounded-lg">
+                        <button type="button" class="remove-btn" onclick="removeMedia(this, 'photo')">×</button>
+                    `;
+                    mediaPreviews.appendChild(preview);
+                    
+                    // Create new input for next photo
+                    if (photoCount < maxPhotos - 1) {
+                        const newInput = document.createElement('input');
+                        newInput.type = 'file';
+                        newInput.name = `photo${photoCount + 1}`;
+                        newInput.accept = 'image/png, image/jpeg';
+                        newInput.className = 'hidden';
+                        newInput.onchange = function() { handlePhotoSelect(this); };
+                        additionalMedia.appendChild(newInput);
+                    }
+                    
+                    photoCount++;
+                    updateUploadStatus();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        // Handle video selection
+        function handleVideoSelect(input) {
+            const files = Array.from(input.files);
+            
+            files.forEach(file => {
+                if (videoCount >= maxVideos) {
+                    alert(`Maximum ${maxVideos} videos allowed`);
+                    return;
+                }
+                
+                if (!file.type.match('video.*')) {
+                    alert('Please upload only video files (MP4, MOV)');
+                    return;
+                }
+                
+                if (file.size > maxVideoSize) {
+                    alert('Video size should not exceed 50MB');
+                    return;
+                }
+                
+                const video = document.createElement('video');
+                video.preload = 'metadata';
+                video.onloadedmetadata = function() {
+                    window.URL.revokeObjectURL(video.src);
+                    if (video.duration > maxVideoLength) {
+                        alert('Video length should not exceed 30 seconds');
+                        return;
+                    }
+                    
+                    // Create preview
+                    const preview = document.createElement('div');
+                    preview.className = 'media-preview video';
+                    preview.innerHTML = `
+                        <video src="${URL.createObjectURL(file)}" class="rounded-lg"></video>
+                        <button type="button" class="remove-btn" onclick="removeMedia(this, 'video')">×</button>
+                    `;
+                    mediaPreviews.appendChild(preview);
+                    
+                    // Create new input for next video
+                    if (videoCount < maxVideos - 1) {
+                        const newInput = document.createElement('input');
+                        newInput.type = 'file';
+                        newInput.name = `video${videoCount + 1}`;
+                        newInput.accept = 'video/mp4,video/quicktime';
+                        newInput.className = 'hidden';
+                        newInput.onchange = function() { handleVideoSelect(this); };
+                        additionalMedia.appendChild(newInput);
+                    }
+                    
+                    videoCount++;
+                    updateUploadStatus();
+                };
+                video.src = URL.createObjectURL(file);
+            });
+        }
+        
+        // Remove media file
+        function removeMedia(button, type) {
+            const preview = button.parentElement;
+            const input = document.querySelector(`input[name="${type}${type === 'photo' ? photoCount - 1 : videoCount - 1}"]`);
+            
+            preview.remove();
+            if (input) input.remove();
+            
+            if (type === 'photo') {
+                photoCount--;
+            } else {
+                videoCount--;
+            }
+            
+            updateUploadStatus();
+        }
+        
+        // Update upload status and button state
+        function updateUploadStatus() {
+            const hasMedia = photoCount > 0 || videoCount > 0;
+            continueBtn.disabled = mediaRequired && !hasMedia;
+        }
+        
+        // Handle drag and drop events for both photos and videos
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            photoDropArea.addEventListener(eventName, preventDefaults, false);
+            videoDropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        // Photo drop area events
+        ['dragenter', 'dragover'].forEach(eventName => {
+            photoDropArea.addEventListener(eventName, () => {
+                photoDropArea.classList.add('highlight');
+            }, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            photoDropArea.addEventListener(eventName, () => {
+                photoDropArea.classList.remove('highlight');
+            }, false);
+        });
+        
+        // Video drop area events
+        ['dragenter', 'dragover'].forEach(eventName => {
+            videoDropArea.addEventListener(eventName, () => {
+                videoDropArea.classList.add('highlight');
+            }, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            videoDropArea.addEventListener(eventName, () => {
+                videoDropArea.classList.remove('highlight');
+            }, false);
+        });
+        
+        // Handle file drops
+        photoDropArea.addEventListener('drop', (e) => {
+            const files = Array.from(e.dataTransfer.files);
+            files.forEach(file => {
+                if (file.type.match('image.*')) {
+                    const input = document.querySelector(`input[name="photo${photoCount}"]`);
+                    if (input) {
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(file);
+                        input.files = dataTransfer.files;
+                        handlePhotoSelect(input);
+                    }
+                }
+            });
+        }, false);
+        
+        videoDropArea.addEventListener('drop', (e) => {
+            const files = Array.from(e.dataTransfer.files);
+            files.forEach(file => {
+                if (file.type.match('video.*')) {
+                    const input = document.querySelector(`input[name="video${videoCount}"]`);
+                    if (input) {
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(file);
+                        input.files = dataTransfer.files;
+                        handleVideoSelect(input);
+                    }
+                }
+            });
+        }, false);
+        
+        // Handle click to upload
+        photoDropArea.addEventListener('click', () => {
+            if (photoCount < maxPhotos) {
+                photoInput.click();
+            } else {
+                alert(`Maximum ${maxPhotos} photos allowed`);
+            }
+        });
+        
+        videoDropArea.addEventListener('click', () => {
+            if (videoCount < maxVideos) {
+                videoInput.click();
+            } else {
+                alert(`Maximum ${maxVideos} videos allowed`);
+            }
+        });
+        
+        // Make functions available globally
+        window.handlePhotoSelect = handlePhotoSelect;
+        window.handleVideoSelect = handleVideoSelect;
+        window.removeMedia = removeMedia;
+        
+        // Initial button state
+        updateUploadStatus();
+    });
+</script>
+{% endblock %}
